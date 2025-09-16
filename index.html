@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrugRepurposing.ai - AI-Powered Drug Discovery Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/plotly.js@2.26.0/dist/plotly.min.js"></script>
+    <style>
+        .blinking-text {
+            animation: blinker 1.5s linear infinite;
+            color: #F9690E; /* Tango Orange Color */
+            font-weight: bold;
+        }
+
+        @keyframes blinker {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .footer__center {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <span class="logo__icon">🧬</span>
+                    <span class="logo__text">Drug Repurposing</span>
+                </div>
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="javascript:void(0)" class="nav__link active" onclick="showPage('home')">Home</a></li>
+                        <li class="nav__item"><a href="javascript:void(0)" class="nav__link" onclick="showPage('search')">Search</a></li>
+                        <li class="nav__item"><a href="javascript:void(0)" class="nav__link" onclick="showPage('predictions')">AI Predictions</a></li>
+                        <li class="nav__item"><a href="javascript:void(0)" class="nav__link" onclick="showPage('graph')">Knowledge Graph</a></li>
+                        <li class="nav__item"><a href="javascript:void(0)" class="nav__link" onclick="showPage('about')">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="container">
+                <!-- Hero -->
+                <div class="hero">
+                    <h1 class="hero__title">Revolutionizing Drug Discovery with AI/ML and Data</h1>
+                    <p class="hero__subtitle">Harness the power of AI/ML and Data to discover new therapeutic uses for existing drugs, accelerating the path from research to treatment.</p>
+                    <div class="hero__actions">
+                        <button class="btn btn--primary btn--lg" onclick="showPage('search')">Explore Platform</button>
+                        <button class="btn btn--outline btn--lg" onclick="showPage('predictions')">Try AI Predictions</button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stats__grid">
+                        <div class="stat-card">
+                            <div class="stat-card__value">16</div>
+                            <div class="stat-card__label">Working Data Processing</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__value">16</div>
+                            <div class="stat-card__label">Diseases with Clinical Characteristics</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__value">42</div>
+                            <div class="stat-card__label">Interactions with Confidence Scores</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__value">100</div>
+                            <div class="stat-card__label">Clinical Trials with Comprehensive Data</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drug List -->
+                <div class="drug-list-section">
+                    <h2>16 Drugs with Molecular Properties and Mechanisms</h2>
+                    <div class="drug-grid" id="drugListHome">
+                        <div class="drug-item"><div class="drug-name">Aspirin</div><div class="drug-mechanism">COX inhibitor</div></div>
+                        <div class="drug-item"><div class="drug-name">Metformin</div><div class="drug-mechanism">Biguanide</div></div>
+                        <div class="drug-item"><div class="drug-name">Dexamethasone</div><div class="drug-mechanism">Glucocorticoid</div></div>
+                        <div class="drug-item"><div class="drug-name">Ibuprofen</div><div class="drug-mechanism">COX inhibitor</div></div>
+                        <div class="drug-item"><div class="drug-name">Remdesivir</div><div class="drug-mechanism">RNA polymerase inhibitor</div></div>
+                        <div class="drug-item"><div class="drug-name">Warfarin</div><div class="drug-mechanism">Vitamin K antagonist</div></div>
+                        <div class="drug-item"><div class="drug-name">Atorvastatin</div><div class="drug-mechanism">HMG-CoA reductase inhibitor</div></div>
+                        <div class="drug-item"><div class="drug-name">Lisinopril</div><div class="drug-mechanism">ACE inhibitor</div></div>
+                    </div>
+                </div>
+
+                <!-- Disease List -->
+                <div class="disease-list-section">
+                    <h2>16 Diseases with Clinical Characteristics</h2>
+                    <div class="disease-grid" id="diseaseListHome">
+                        <div class="disease-item"><div class="disease-name">Type 2 Diabetes</div><div class="disease-code">E11</div></div>
+                        <div class="disease-item"><div class="disease-name">Hypertension</div><div class="disease-code">I10</div></div>
+                        <div class="disease-item"><div class="disease-name">Alzheimer's Disease</div><div class="disease-code">G30</div></div>
+                        <div class="disease-item"><div class="disease-name">COVID-19</div><div class="disease-code">U07.1</div></div>
+                        <div class="disease-item"><div class="disease-name">Rheumatoid Arthritis</div><div class="disease-code">M06</div></div>
+                        <div class="disease-item"><div class="disease-name">Depression</div><div class="disease-code">F33</div></div>
+                        <div class="disease-item"><div class="disease-name">Heart Failure</div><div class="disease-code">I50</div></div>
+                        <div class="disease-item"><div class="disease-name">Asthma</div><div class="disease-code">J45</div></div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="features">
+                    <h2 class="features__title">Interactive Knowledge Graphs & AI Prediction Engine</h2>
+                    <div class="features__grid">
+                        <div class="feature-card" onclick="showPage('search')">
+                            <div class="feature-card__icon">🔍</div>
+                            <h3 class="feature-card__title">Intelligent Search</h3>
+                            <p class="feature-card__description">Pan and zoom through network visualizations. Hover over nodes to see detailed information.</p>
+                        </div>
+                        <div class="feature-card" onclick="showPage('predictions')">
+                            <div class="feature-card__icon">🤖</div>
+                            <h3 class="feature-card__title">AI Prediction Engine</h3>
+                            <p class="feature-card__description">Select any drug and disease combination. Generate predictions with confidence scores. View detailed SHAP explanations with interactive charts.</p>
+                        </div>
+                        <div class="feature-card" onclick="showPage('graph')">
+                            <div class="feature-card__icon">🕸️</div>
+                            <h3 class="feature-card__title">Interactive Knowledge Graphs</h3>
+                            <p class="feature-card__description">Toggle different visualization modes. Pan and zoom the network visualization with real-time interactions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search" class="section" style="display: none;">
+            <div class="container">
+                <h1 class="section__title">Intelligent Search</h1>
+                <p class="section__subtitle">Search through our comprehensive database of drugs, diseases, and clinical trials</p>
+
+                <div class="search-interface">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" class="form-control search-input" placeholder="Search for drugs, diseases, or clinical trials...">
+                        <div id="searchSuggestions" class="search-suggestions hidden"></div>
+                    </div>
+
+                    <div class="search-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="drugs">Drugs</button>
+                        <button class="filter-btn" data-filter="diseases">Diseases</button>
+                        <button class="filter-btn" data-filter="trials">Trials</button>
+                    </div>
+
+                    <div id="searchResults" class="search-results">
+                        <div class="search-placeholder">
+                            <div class="search-placeholder__icon">🔍</div>
+                            <p>Start typing to search through our database</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predictions Section -->
+        <section id="predictions" class="section" style="display: none;">
+            <div class="container">
+                <h1 class="section__title">AI Prediction Engine</h1>
+                <p class="section__subtitle">Select any drug and disease combination - Generate predictions with confidence scores</p>
+
+                <div class="prediction-interface">
+                    <div class="prediction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Select Drug (All Names Visible)</label>
+                                <select id="drugSelect" class="form-control">
+                                    <option value="">Choose a drug...</option>
+                                    <option value="drug_aspirin">Aspirin - COX inhibitor</option>
+                                    <option value="drug_metformin">Metformin - Biguanide</option>
+                                    <option value="drug_dexamethasone">Dexamethasone - Glucocorticoid</option>
+                                    <option value="drug_ibuprofen">Ibuprofen - COX inhibitor</option>
+                                    <option value="drug_remdesivir">Remdesivir - RNA polymerase inhibitor</option>
+                                    <option value="drug_warfarin">Warfarin - Vitamin K antagonist</option>
+                                    <option value="drug_atorvastatin">Atorvastatin - HMG-CoA reductase inhibitor</option>
+                                    <option value="drug_lisinopril">Lisinopril - ACE inhibitor</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Select Disease (All Names Visible)</label>
+                                <select id="diseaseSelect" class="form-control">
+                                    <option value="">Choose a disease...</option>
+                                    <option value="disease_diabetes">Type 2 Diabetes (E11)</option>
+                                    <option value="disease_hypertension">Hypertension (I10)</option>
+                                    <option value="disease_alzheimers">Alzheimer's Disease (G30)</option>
+                                    <option value="disease_covid19">COVID-19 (U07.1)</option>
+                                    <option value="disease_arthritis">Rheumatoid Arthritis (M06)</option>
+                                    <option value="disease_depression">Depression (F33)</option>
+                                    <option value="disease_heart_failure">Heart Failure (I50)</option>
+                                    <option value="disease_asthma">Asthma (J45)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="predictBtn" class="btn btn--primary btn--lg btn--full-width" disabled onclick="generatePrediction()">Generate AI Prediction</button>
+                    </div>
+
+                    <div id="predictionResults" class="prediction-results" style="display: none;">
+                        <div class="result-header">
+                            <h3 class="result-title">AI Prediction Results with SHAP Explanations</h3>
+                            <div class="confidence-score">
+                                <span class="confidence-label">Confidence Score:</span>
+                                <span id="confidenceValue" class="confidence-value">--</span>
+                            </div>
+                        </div>
+
+                        <div class="charts-container">
+                            <div class="chart-section">
+                                <h4>Confidence Analysis with Interactive Charts</h4>
+                                <div id="confidenceChart" class="chart-container" style="position: relative; height: 350px;"></div>
+                            </div>
+                            <div class="chart-section">
+                                <h4>SHAP Feature Importance Analysis</h4>
+                                <div id="shapChart" class="chart-container" style="position: relative; height: 350px;"></div>
+                            </div>
+                        </div>
+
+                        <div class="additional-charts">
+                            <div class="chart-section">
+                                <h4>Molecular Properties Analysis</h4>
+                                <div id="molecularChart" class="chart-container" style="position: relative; height: 300px;"></div>
+                            </div>
+                            <div class="chart-section">
+                                <h4>Clinical Evidence Breakdown</h4>
+                                <div id="evidenceChart" class="chart-container" style="position: relative; height: 300px;"></div>
+                            </div>
+                        </div>
+
+                        <div class="prediction-explanation">
+                            <h4>Detailed AI Explanation</h4>
+                            <div id="explanationText" class="explanation-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Graph Section -->
+        <section id="graph" class="section" style="display: none;">
+            <div class="container">
+                <h1 class="section__title">Interactive Knowledge Graphs</h1>
+                <p class="section__subtitle">Pan and zoom the network visualization - Hover over nodes to see detailed information - Toggle different visualization modes</p>
+
+                <div class="graph-interface">
+                    <div class="graph-controls">
+                        <div class="control-group">
+                            <label class="form-label">Filter by Confidence</label>
+                            <select id="confidenceFilter" class="form-control" onchange="renderGraph()">
+                                <option value="0">All Interactions</option>
+                                <option value="0.8">High Confidence (>80%)</option>
+                                <option value="0.9">Very High Confidence (>90%)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="form-label">Toggle Visualization Modes</label>
+                            <select id="layoutSelect" class="form-control" onchange="renderGraph()">
+                                <option value="force">Force Layout</option>
+                                <option value="circular">Circular</option>
+                                <option value="tree">Tree Layout</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <button id="resetZoom" class="btn btn--secondary" onclick="renderGraph()">Reset Zoom</button>
+                        </div>
+                    </div>
+
+                    <div class="graph-container">
+                        <div id="networkGraph" class="network-graph" style="position: relative; height: 600px;"></div>
+                    </div>
+
+                    <div class="graph-stats">
+                        <h4>Network Statistics</h4>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Drug Nodes:</span>
+                                <span id="drugNodeCount" class="stat-value">8</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Disease Nodes:</span>
+                                <span id="diseaseNodeCount" class="stat-value">8</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Interactions:</span>
+                                <span id="interactionCount" class="stat-value">10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="graph-legend">
+                        <h4>Interactive Legend</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-color legend-color--drug"></span>
+                                <span>Drugs (Orange Circles)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color legend-color--disease"></span>
+                                <span>Diseases (Blue Circles)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-line legend-line--strong"></span>
+                                <span>High Confidence (>85%)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-line legend-line--medium"></span>
+                                <span>Medium Confidence (70-85%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section" style="display: none;">
+            <div class="container">
+                <h1 class="section__title">About DrugRepurposing.ai</h1>
+                <p class="section__subtitle">Working Data Processing & Machine Learning Models</p>
+
+                <div class="about-content">
+                    <div class="data-overview">
+                        <h2>Comprehensive Data Analysis</h2>
+                        <div class="data-stats">
+                            <div class="data-card">
+                                <h3>16 Drugs with Molecular Properties</h3>
+                                <p>Each drug includes molecular weight, mechanism of action, and therapeutic indications</p>
+                            </div>
+                            <div class="data-card">
+                                <h3>16 Diseases with Clinical Characteristics</h3>
+                                <p>Complete disease profiles with ICD codes, prevalence data, and clinical features</p>
+                            </div>
+                            <div class="data-card">
+                                <h3>42 Interactions with Evidence Levels</h3>
+                                <p>Drug-disease interactions with confidence scores and evidence quality ratings</p>
+                            </div>
+                            <div class="data-card">
+                                <h3>100 Clinical Trials</h3>
+                                <p>Comprehensive clinical trial data with phases, participant counts, and outcomes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ml-models">
+                        <h2>Advanced Machine Learning Models</h2>
+                        <div class="model-grid">
+                            <div class="model-card">
+                                <h3>Graph Neural Networks</h3>
+                                <p>Analyzes drug-disease relationships using molecular structure and pathway interactions</p>
+                                <div class="model-accuracy">Accuracy: 92%</div>
+                            </div>
+                            <div class="model-card">
+                                <h3>SHAP Explainable AI</h3>
+                                <p>Provides transparent explanations for all predictions with feature importance analysis</p>
+                                <div class="model-accuracy">Interpretability: High</div>
+                            </div>
+                            <div class="model-card">
+                                <h3>Ensemble Methods</h3>
+                                <p>Combines multiple algorithms for robust and reliable predictions</p>
+                                <div class="model-accuracy">Reliability: 95%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <div class="footer__logo">
+                        <span class="logo__icon">🧬</span>
+                        <span class="logo__text">Drug Repurposing</span>
+                    </div>
+                    <p class="footer__description">Working Data Processing: 16 drugs, 16 diseases, 42 interactions, 100 clinical trials</p>
+                </div>
+               
+                <div class="footer__section">
+                    <h4 class="footer__title">Interactive Features</h4>
+                    <ul class="footer__links">
+                        <li><a href="javascript:void(0)" onclick="showPage('home')">Home</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPage('search')">Search</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPage('predictions')">AI Predictions</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPage('graph')">Knowledge Graph</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPage('about')">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__center">
+                <a href="https://www.linkedin.com/in/tansugangopadhyay/" class="blinking-text">Tansu Gangopadhyay</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>

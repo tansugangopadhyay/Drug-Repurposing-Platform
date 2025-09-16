@@ -1,0 +1,17 @@
+drug_id,drug_name,pubchem_id,molecular_formula,molecular_weight,indication,mechanism_of_action,approval_year,bioavailability,half_life_hours,protein_binding,solubility_class
+drug_aspirin,Aspirin,2244,C9H8O4,180.16,Anti-inflammatory,COX inhibitor,1897,0.77,8.0,0.68,low
+drug_metformin,Metformin,4091,C4H11N5,129.16,Diabetes,Biguanide,1957,0.81,13.7,0.23,low
+drug_dexamethasone,Dexamethasone,5743,C22H29FO5,392.46,Immunosuppressant,Glucocorticoid,1958,0.6,9.2,0.56,low
+drug_ibuprofen,Ibuprofen,3672,C13H18O2,206.29,Pain relief,COX inhibitor,1961,1.0,17.4,0.53,low
+drug_penicillin,Penicillin,5904,C16H18N2O4S,334.4,Antibiotic,Beta-lactam,1942,0.75,25.7,0.14,low
+drug_hydroxychloroquine,Hydroxychloroquine,3652,C18H26ClN3O,335.87,Antimalarial,Antimalarial,1955,0.65,12.7,0.13,high
+drug_remdesivir,Remdesivir,121304016,C27H35N6O8P,602.58,Antiviral,RNA polymerase inhibitor,2020,0.47,46.7,0.59,high
+drug_warfarin,Warfarin,54678486,C19H16O4,308.33,Anticoagulant,Vitamin K antagonist,1954,0.18,34.1,0.15,low
+drug_atorvastatin,Atorvastatin,60823,C33H35FN2O5,558.64,Cholesterol,HMG-CoA reductase inhibitor,1996,0.89,15.7,0.78,low
+drug_lisinopril,Lisinopril,5362119,C21H31N3O5,405.49,Hypertension,ACE inhibitor,1987,0.63,29.1,0.26,medium
+drug_omeprazole,Omeprazole,4594,C17H19N3O3S,345.42,Acid reflux,Proton pump inhibitor,1988,0.44,5.7,0.15,low
+drug_simvastatin,Simvastatin,54454,C25H38O5,418.57,Cholesterol,HMG-CoA reductase inhibitor,1991,0.21,28.8,0.67,low
+drug_amoxicillin,Amoxicillin,33613,C16H19N3O5S,365.4,Antibiotic,Beta-lactam,1972,0.31,21.8,0.59,high
+drug_prednisone,Prednisone,5755,C21H28O5,360.44,Immunosuppressant,Glucocorticoid,1955,0.2,36.1,0.83,high
+drug_losartan,Losartan,3961,C22H23ClN6O,422.91,Hypertension,ARB,1995,0.22,27.3,0.3,medium
+drug_amlodipine,Amlodipine,2162,C20H25N2O5,408.44,Hypertension,Calcium channel blocker,1987,0.58,5.0,0.59,high

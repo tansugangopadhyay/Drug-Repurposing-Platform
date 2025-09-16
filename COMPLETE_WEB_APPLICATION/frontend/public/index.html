@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#EA8A5C" />
+    <meta
+      name="description"
+      content="AI-driven platform for discovering new therapeutic applications for existing drugs through advanced knowledge graph analysis"
+    />
+    <meta name="keywords" content="drug repurposing, AI, machine learning, graph neural networks, pharmaceutical research, drug discovery" />
+    <meta name="author" content="Drug Repurposing Platform Team" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Drug Repurposing Platform" />
+    <meta property="og:description" content="AI-driven platform for discovering new therapeutic applications for existing drugs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://drug-repurposing-platform.com" />
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Drug Repurposing Platform" />
+    <meta name="twitter:description" content="AI-driven drug repurposing research platform" />
+
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Google Fonts - Inter for modern, clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <title>Drug Repurposing Platform - AI-Driven Drug Discovery</title>
+
+    <style>
+      /* Loading spinner styles */
+      .loading-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: linear-gradient(135deg, #EA8A5C 0%, #FF8242 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 9999;
+      }
+
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      .loading-text {
+        color: white;
+        font-family: 'Inter', sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        margin-top: 20px;
+        text-align: center;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Hide loading when React loads */
+      #root:not(:empty) + .loading-container {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h2>JavaScript Required</h2>
+        <p>You need to enable JavaScript to run this application.</p>
+        <p>The Drug Repurposing Platform requires JavaScript for interactive features and data visualization.</p>
+      </div>
+    </noscript>
+
+    <div id="root"></div>
+
+    <!-- Loading indicator shown while React loads -->
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">
+        Loading Drug Repurposing Platform...
+        <br>
+        <small style="font-weight: 300; margin-top: 10px; display: block;">
+          Initializing AI-powered drug discovery tools
+        </small>
+      </div>
+    </div>
+
+    <!-- Remove loading indicator once page loads -->
+    <script>
+      window.addEventListener('load', function() {
+        const loader = document.querySelector('.loading-container');
+        if (loader && document.getElementById('root').innerHTML.trim() !== '') {
+          loader.style.display = 'none';
+        }
+      });
+    </script>
+  </body>
+</html>
